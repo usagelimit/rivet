@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rivet · Offline Trace Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#111218;--card:#1b1d26;--white:#faf5ec;--orange:#ffa65c;--muted:#c3becc;--edge:#515467}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:27px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:38px;letter-spacing:-.055em}h2{font-size:14px;text-transform:uppercase;letter-spacing:.09em}.tag{font:700 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--orange)}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}.card{padding:17px;border:1px solid var(--edge);border-radius:15px;background:var(--card)}
+canvas{display:block;width:100%;aspect-ratio:4/3;background:#0c1015;border-radius:9px;max-height:70vh}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:13px}input[type=range]{flex:1;min-width:110px;accent-color:var(--orange)}button,input{color:inherit;font:inherit}button,label[for=source]{background:#2e3040;padding:7px 12px;border:1px solid var(--edge);border-radius:8px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:3px}p,.small{color:var(--muted)} #source{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#source:focus-visible+label{outline:2px solid var(--orange)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.events{display:grid;gap:6px;margin-top:12px;max-height:230px;overflow:auto}.events button{text-align:left;font:inherit;font-size:12px}.telemetry{margin:14px 0}.badge{font-variant-numeric:tabular-nums;min-width:4em}
+@media(max-width:720px){main{padding:15px}.grid{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+<main><header><div><div class="tag">Rivet / Research build</div><h1>Offline Trace Lab</h1><p>Generated practice simulation. Not a Rocket League replay.</p></div><div><input id="source" type="file" accept=".json,application/json"><label for="source">Open local trace</label></div></header>
+<div class="grid"><section class="card" aria-label="Arena view"><canvas id="field" width="1000" height="750" aria-label="Top-down view of the ball and two cars"></canvas><div class="controls"><button id="play" disabled type="button">Play</button><button id="step" disabled type="button">Next frame</button><input id="scrub" type="range" min="0" max="0" value="0" aria-label="Replay position" disabled><output id="stamp" class="badge">0.00 s</output></div></section>
+<section class="card"><h2>Session</h2><div id="status" class="telemetry" aria-live="polite">Open the trace produced by <code>python -m rivet --trace shot.json</code>.</div><h2>Telemetry</h2><pre id="telemetry">No trace loaded.</pre><h2>Recorded sim events</h2><div id="events" class="events"></div></section></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), field=$('field'), ctx=field.getContext('2d'), source=$('source'),
+      play=$('play'), step=$('step'), scrub=$('scrub'), stamp=$('stamp'), status=$('status'),
+      telemetry=$('telemetry'), eventList=$('events');
+const known=new Set(['jump','directional_dodge','second_jump','land','floor_not_upright','ball_contact','ball_impact','goal','own_goal_last_touch']);
+let frames=[],meta=null,index=0,raf=null,start=0,base=0;
+function finite(x){return typeof x==='number'&&Number.isFinite(x)}
+function vec(x){return Array.isArray(x)&&x.length===3&&x.every(finite)}
+function valid(f, prev){
+ return f && Number.isInteger(f.tick)&&f.tick>prev&&f.tick<=7200&&f.ball&&vec(f.ball.p)&&vec(f.ball.v)
+ &&Array.isArray(f.cars)&&f.cars.length===2&&f.cars.every(c=>c&&vec(c.p)&&vec(c.v)&&[c.yaw,c.pitch,c.roll,c.boost].every(finite)&&typeof c.grounded==='boolean')
+ &&Array.isArray(f.score)&&f.score.length===2&&f.score.every(x=>Number.isInteger(x)&&x>=0&&x<=1)
+ &&Array.isArray(f.events)&&f.events.length<=12&&f.events.every(x=>Array.isArray(x)&&x.length===2&&known.has(x[0])&&(x[1]===0||x[1]===1));
+}
+function stop(){if(raf!==null)cancelAnimationFrame(raf);raf=null;play.textContent='Play'}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
+function scaled(p){return [500+p[0]*.076,375-p[1]*.053]}
+function circle(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill()}
+function draw(){
+ const f=frames[index];rect(0,0,1000,750,'#10131b');
+ const x=500-4096*.076,y=375-5120*.053,w=8192*.076,h=10240*.053;
+ rect(x,y,w,h,'#13272d');ctx.strokeStyle='#456669';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);
+ ctx.beginPath();ctx.moveTo(x,375);ctx.lineTo(x+w,375);ctx.stroke();ctx.beginPath();ctx.arc(500,375,51,0,2*Math.PI);ctx.stroke();
+ rect(500-890*.076,y-21,1780*.076,21,'#d67c4b');rect(500-890*.076,y+h,1780*.076,21,'#557fd2');
+ if(!f){ctx.fillStyle='#efe2d9';ctx.textAlign='center';ctx.font='24px system-ui';ctx.fillText('Load a Rivet trace to view the simulation',500,380);return}
+ const [bx,by]=scaled(f.ball.p);circle(bx,by,15+Math.max(f.ball.p[2]-90,0)*.012,'#cfb48642');circle(bx,by,11,'#fff2cf');
+ for (const [i,c] of f.cars.entries()){
+  const [px,py]=scaled(c.p);ctx.save();ctx.translate(px,py);ctx.rotate(-c.yaw);ctx.scale(Math.max(.25,Math.abs(Math.cos(c.pitch))),Math.max(.25,Math.abs(Math.cos(c.roll))));rect(-17,-9,33,18,i===0?'#8da9fa':'#ffa671');rect(4,-6,11,12,'#172137');rect(9,-3,9,6,'#fff5e1');ctx.restore()
+ }
+ stamp.textContent=(f.tick/meta.tick_hz).toFixed(2)+' s';
+ scrub.value=String(index);
+ telemetry.textContent='BLUE '+f.score[0]+'     ORANGE '+f.score[1]+'\n\n'+f.cars.map((c,i)=>
+  (i?'Orange':'Blue  ')+'  boost '+c.boost.toFixed(1)+' · height '+c.p[2].toFixed(0)+(c.grounded?' · floor':' · air')).join('\n')
+  +'\nBall height '+f.ball.p[2].toFixed(0)+' uu';
+}
+function cycle(t){if(start===0)start=t;const tick=base+(t-start)*meta.tick_hz/1000;
+ while(index<frames.length-1&&frames[index+1].tick<=tick)index++;
+ draw();if(index>=frames.length-1){stop();return}raf=requestAnimationFrame(cycle)
+}
+function seek(i){stop();index=Math.max(0,Math.min(i,frames.length-1));draw()}
+function loadTrace(doc){
+ const m=doc?.summary,a=doc?.frames;
+ if(!m||m.engine!=='rivet-box-v1'||m.tick_hz!==120||!Array.isArray(a)||a.length<1||a.length>7400)throw Error('This file is not a Rivet trace.');
+ for(let i=0;i<a.length;i++)if(!valid(a[i],i?a[i-1].tick:-1))throw Error('Trace has an invalid frame.');
+ stop();frames=a;meta=m;index=0;play.disabled=step.disabled=scrub.disabled=a.length<2;scrub.max=a.length-1;
+ status.textContent=String(m.scenario||'scene').slice(0,40)+' · seed '+String(m.seed).slice(0,16)+' · '+String(m.end).slice(0,16);
+ eventList.replaceChildren();
+ a.forEach((f,i)=>f.events.forEach(ev=>{if(eventList.children.length>=220)return;const b=document.createElement('button');b.type='button';b.textContent=(f.tick/120).toFixed(2)+'s · '+ev[0].replaceAll('_',' ')+' · '+(ev[1]?'orange':'blue');b.onclick=()=>seek(i);eventList.append(b)}));
+ if(!eventList.children.length)eventList.textContent='No events recorded.';draw();
+}
+source.addEventListener('change',async()=>{
+ const f=source.files[0];if(!f)return;
+ try{if(f.size>10*1024*1024)throw Error('Trace exceeds the 10 MB file limit.');loadTrace(JSON.parse(await f.text()))}
+ catch(e){status.textContent=e.message||'Could not open trace.'}
+});
+play.onclick=()=>{if(!frames.length)return;if(raf!==null){stop();return}if(index===frames.length-1)index=0;
+ base=frames[index].tick;start=0;play.textContent='Pause';raf=requestAnimationFrame(cycle)};
+step.onclick=()=>seek(index+1);scrub.oninput=()=>seek(Number(scrub.value));draw();
+</script></html>

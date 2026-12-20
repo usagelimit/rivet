@@ -1,0 +1,416 @@
+{
+  "engine": "rivet-box-v1",
+  "dev_seeds": [
+    30,
+    38
+  ],
+  "seconds": 9,
+  "search": "fixed development grid; ties keep the first candidate",
+  "winner": {
+    "label": "long-lead",
+    "tuning": {
+      "aim": 2.8,
+      "lead": 0.21,
+      "setback": 445,
+      "flank": 650,
+      "boost_angle": 0.27
+    },
+    "rank": [
+      24,
+      0,
+      16,
+      0
+    ],
+    "metrics": {
+      "ground-shot": {
+        "runs": 18,
+        "goals": 16,
+        "conceded": 0,
+        "own_goals": 0,
+        "touch_runs": 18,
+        "impact_runs": 18,
+        "mirrored_disagreements": 0
+      },
+      "rolling-ball": {
+        "runs": 18,
+        "goals": 8,
+        "conceded": 0,
+        "own_goals": 0,
+        "touch_runs": 18,
+        "impact_runs": 18,
+        "mirrored_disagreements": 0
+      },
+      "wrong-side": {
+        "runs": 18,
+        "goals": 0,
+        "conceded": 0,
+        "own_goals": 0,
+        "touch_runs": 0,
+        "impact_runs": 0,
+        "mirrored_disagreements": 0
+      }
+    }
+  },
+  "candidates": [
+    {
+      "label": "base",
+      "tuning": {
+        "aim": 2.8,
+        "lead": 0.12,
+        "setback": 445,
+        "flank": 650,
+        "boost_angle": 0.27
+      },
+      "rank": [
+        20,
+        0,
+        12,
+        0
+      ],
+      "metrics": {
+        "ground-shot": {
+          "runs": 18,
+          "goals": 12,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "rolling-ball": {
+          "runs": 18,
+          "goals": 8,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "wrong-side": {
+          "runs": 18,
+          "goals": 0,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 0,
+          "impact_runs": 0,
+          "mirrored_disagreements": 0
+        }
+      }
+    },
+    {
+      "label": "steer-soft",
+      "tuning": {
+        "aim": 2.1,
+        "lead": 0.12,
+        "setback": 445,
+        "flank": 650,
+        "boost_angle": 0.27
+      },
+      "rank": [
+        20,
+        0,
+        12,
+        0
+      ],
+      "metrics": {
+        "ground-shot": {
+          "runs": 18,
+          "goals": 12,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "rolling-ball": {
+          "runs": 18,
+          "goals": 8,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "wrong-side": {
+          "runs": 18,
+          "goals": 0,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 2,
+          "impact_runs": 2,
+          "mirrored_disagreements": 0
+        }
+      }
+    },
+    {
+      "label": "steer-sharp",
+      "tuning": {
+        "aim": 3.6,
+        "lead": 0.12,
+        "setback": 445,
+        "flank": 650,
+        "boost_angle": 0.27
+      },
+      "rank": [
+        22,
+        0,
+        14,
+        2
+      ],
+      "metrics": {
+        "ground-shot": {
+          "runs": 18,
+          "goals": 14,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "rolling-ball": {
+          "runs": 18,
+          "goals": 6,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "wrong-side": {
+          "runs": 18,
+          "goals": 2,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 2,
+          "impact_runs": 2,
+          "mirrored_disagreements": 0
+        }
+      }
+    },
+    {
+      "label": "short-lead",
+      "tuning": {
+        "aim": 2.8,
+        "lead": 0.05,
+        "setback": 445,
+        "flank": 650,
+        "boost_angle": 0.27
+      },
+      "rank": [
+        16,
+        0,
+        14,
+        0
+      ],
+      "metrics": {
+        "ground-shot": {
+          "runs": 18,
+          "goals": 14,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "rolling-ball": {
+          "runs": 18,
+          "goals": 2,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "wrong-side": {
+          "runs": 18,
+          "goals": 0,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 0,
+          "impact_runs": 0,
+          "mirrored_disagreements": 0
+        }
+      }
+    },
+    {
+      "label": "long-lead",
+      "tuning": {
+        "aim": 2.8,
+        "lead": 0.21,
+        "setback": 445,
+        "flank": 650,
+        "boost_angle": 0.27
+      },
+      "rank": [
+        24,
+        0,
+        16,
+        0
+      ],
+      "metrics": {
+        "ground-shot": {
+          "runs": 18,
+          "goals": 16,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "rolling-ball": {
+          "runs": 18,
+          "goals": 8,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "wrong-side": {
+          "runs": 18,
+          "goals": 0,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 0,
+          "impact_runs": 0,
+          "mirrored_disagreements": 0
+        }
+      }
+    },
+    {
+      "label": "wide-flank",
+      "tuning": {
+        "aim": 2.8,
+        "lead": 0.12,
+        "setback": 445,
+        "flank": 800,
+        "boost_angle": 0.27
+      },
+      "rank": [
+        20,
+        0,
+        12,
+        0
+      ],
+      "metrics": {
+        "ground-shot": {
+          "runs": 18,
+          "goals": 12,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "rolling-ball": {
+          "runs": 18,
+          "goals": 8,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "wrong-side": {
+          "runs": 18,
+          "goals": 0,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 4,
+          "impact_runs": 4,
+          "mirrored_disagreements": 0
+        }
+      }
+    },
+    {
+      "label": "tight-boost",
+      "tuning": {
+        "aim": 2.8,
+        "lead": 0.12,
+        "setback": 445,
+        "flank": 650,
+        "boost_angle": 0.17
+      },
+      "rank": [
+        22,
+        0,
+        14,
+        0
+      ],
+      "metrics": {
+        "ground-shot": {
+          "runs": 18,
+          "goals": 14,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "rolling-ball": {
+          "runs": 18,
+          "goals": 8,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "wrong-side": {
+          "runs": 18,
+          "goals": 0,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 0,
+          "impact_runs": 0,
+          "mirrored_disagreements": 0
+        }
+      }
+    },
+    {
+      "label": "setback-wide",
+      "tuning": {
+        "aim": 2.8,
+        "lead": 0.12,
+        "setback": 580,
+        "flank": 650,
+        "boost_angle": 0.27
+      },
+      "rank": [
+        14,
+        0,
+        12,
+        2
+      ],
+      "metrics": {
+        "ground-shot": {
+          "runs": 18,
+          "goals": 12,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "rolling-ball": {
+          "runs": 18,
+          "goals": 0,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 18,
+          "impact_runs": 18,
+          "mirrored_disagreements": 0
+        },
+        "wrong-side": {
+          "runs": 18,
+          "goals": 2,
+          "conceded": 0,
+          "own_goals": 0,
+          "touch_runs": 4,
+          "impact_runs": 4,
+          "mirrored_disagreements": 0
+        }
+      }
+    }
+  ]
+}

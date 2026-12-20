@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+/shot.json
+/dodge.json
+/.venv/
+/idle.json
+/active.json
+/development.json
